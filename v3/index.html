@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f3e9">
+<meta name="description" content="Bye Bye, Red Flag! 暴打渣男，一点就玩的第一人称卡通解压小游戏。">
+<link rel="icon" href="data:,">
+<title>Bye Bye, Red Flag! V3 · 换装测试版</title>
+<style>
+:root{color-scheme:light;--paper:#f8f3e9;--ink:#3c342e;--muted:#806e60;--red:#b84f43;--line:#dfd0bd}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;overscroll-behavior:none}body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:focus-visible,canvas:focus-visible{outline:3px solid var(--red);outline-offset:3px}button:active{transform:translateY(1px) scale(.97)}
+main{max-width:600px;height:100vh;height:100svh;max-height:1000px;min-height:500px;margin:auto;padding:max(16px,env(safe-area-inset-top)) 18px max(10px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex:none}h1{margin:0;font-size:clamp(25px,6.8vw,36px);letter-spacing:-.055em;line-height:1.04;font-weight:850}h1 span{color:var(--red)}.sub{margin:6px 0 0;font-size:12px;letter-spacing:.08em;color:var(--muted)}.round{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:50%;background:#fffaf3}.round svg{width:20px;height:20px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);align-items:center;flex:none;border-top:1px solid var(--line);padding-top:10px}.stats small{display:block;font-size:12px;color:var(--muted)}.stats b{font-size:28px;font-weight:800;line-height:1.15;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.stats>div:nth-child(2){text-align:center}.stats>div:last-child{text-align:right}.combo{color:var(--red)}.combo.hot{animation:bump .16s ease-out}@keyframes bump{from{transform:scale(1.1)}to{transform:scale(1)}}
+.stage{position:relative;flex:1;min-height:220px;overflow:hidden;border:1px solid var(--line);border-radius:26px;background-color:#f1e7d7;background-image:radial-gradient(#cfbca444 .8px,transparent .8px);background-size:24px 24px;touch-action:none;isolation:isolate;-webkit-tap-highlight-color:transparent}.stage canvas{display:block;width:100%;height:100%;touch-action:none;outline-offset:-4px;cursor:crosshair}.stage-note{position:absolute;bottom:12px;left:8px;right:8px;text-align:center;font-size:12px;pointer-events:none;color:#796854}.bubble{position:absolute;top:16px;left:50%;transform:translate(-50%,-3px);background:#fffaf3;border:1px solid var(--line);box-shadow:0 3px 0 #59433508;border-radius:18px;max-width:90%;width:max-content;padding:9px 14px;font-size:13px;pointer-events:none;font-weight:650;opacity:0;transition:opacity .18s,transform .18s;white-space:nowrap}.bubble.show{opacity:1;transform:translate(-50%,0)}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;flex:none}.tool{border:1px solid var(--line);border-bottom-width:3px;border-radius:16px;background:#fffaf2;padding:10px 4px 9px;display:grid;justify-items:center;gap:5px;font-size:14px;font-weight:700;min-height:73px}.tool[aria-pressed=true]{border-color:var(--red);background:#f7ddd0;color:#813a30}.tool svg{height:25px;width:28px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}.bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none;color:var(--muted);font-size:12px}.bottom button{border:0;background:transparent;min-height:36px;padding:7px 2px;font-size:12px;text-decoration:underline;text-underline-offset:4px}.bottom span{font-size:11px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.boot{position:absolute;inset:12px;z-index:2;display:grid;place-content:center;text-align:center;border-radius:18px;background:#fff9ebf5;padding:20px;font-size:14px;line-height:1.7}.boot[hidden]{display:none}.boot strong{font-size:18px}.boot p{margin:8px 0}.boot button{padding:10px 16px;background:var(--red);color:#fff;border:0;border-radius:12px}.noscript{position:fixed;z-index:5;inset:15% 8%;background:#fff9eb;border:2px solid var(--red);padding:25px;border-radius:20px;line-height:1.8}
+@media(max-height:700px){main{gap:9px;padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(6px,env(safe-area-inset-bottom))}h1{font-size:25px}.stats b{font-size:24px}.tool{min-height:64px;padding:7px 4px}.bottom{margin-top:-3px}}
+@media(max-height:520px) and (orientation:landscape){main{max-width:1000px;min-height:300px;display:grid;grid-template-columns:240px 1fr;grid-template-rows:auto auto auto auto;align-content:center;gap:10px 18px}header,.stats,.tools,.bottom{grid-column:1}.stage{grid-column:2;grid-row:1/5;height:calc(100svh - 28px);min-height:250px}.sub{font-size:11px}.bottom span{display:none}h1{font-size:25px}.tool{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Wardrobe is an overlay: the stable game layout and canvas size stay unchanged. */
+.dress-entry{position:absolute;right:12px;top:12px;min-width:68px;min-height:44px;padding:7px 12px;border-radius:16px;border:1px solid #ccb79e;background:#fffbf2;color:#6b4b37;font-size:13px;font-weight:750;display:flex;align-items:center;gap:5px;box-shadow:0 2px 0 #6c493b0d;z-index:1}.dress-entry svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.stage .bubble{top:16px;left:12px;max-width:calc(100% - 104px);transform:translateY(-3px);white-space:normal}.stage .bubble.show{transform:translateY(0)}.wardrobe-open main{pointer-events:none}
+.wardrobe{position:fixed;inset:auto 0 0;width:min(100%,600px);height:min(730px,calc(100vh - 16px));height:min(730px,calc(100svh - 16px));max-height:calc(100svh - 16px);margin:0 auto;border:1px solid #dfccb5;border-bottom:0;border-radius:28px 28px 0 0;padding:0;color:var(--ink);background:var(--paper);overflow:hidden;box-shadow:0 -10px 50px #3c2b2029}.wardrobe[open]{display:flex;flex-direction:column}.wardrobe:not([open]){display:none}.wardrobe::backdrop{background:#35271988}.wardrobe button,.wardrobe input{touch-action:manipulation}.wardrobe button:active{transform:scale(.98)}.wardrobe-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:17px 18px 8px;flex:none}.wardrobe-head h2{font-size:22px;line-height:1.15;margin:0;letter-spacing:-.035em}.wardrobe-head p{font-size:12px;color:var(--muted);margin:5px 0 0}.wardrobe-close{border:1px solid var(--line);background:#fffaf2;min-width:44px;min-height:44px;border-radius:50%;font-size:24px;line-height:1}
+.look-preview{display:flex;align-items:center;gap:12px;flex:none;padding:0 18px 6px;background:#f0e4d1;border-block:1px solid #e6d7c2;margin:9px 18px 12px;border-radius:20px}.look-preview canvas{display:block;width:46%;height:176px;flex:none}.look-caption{flex:1;min-width:0}.look-caption small{font-size:11px;color:#927354;letter-spacing:.08em}.look-caption strong{font-size:17px;display:block;line-height:1.5;margin:6px 0;overflow-wrap:anywhere}.look-caption p{font-size:12px;color:var(--muted);line-height:1.55;margin:5px 0}.look-caption #saveStatus{font-size:11px}
+.look-tabs{display:flex;flex:none;gap:5px;overflow-x:auto;overscroll-behavior:contain;padding:0 18px 9px;scrollbar-width:none}.look-tabs::-webkit-scrollbar{display:none}.look-tabs button{flex:1;white-space:nowrap;border:1px solid transparent;background:transparent;border-radius:12px;min-height:40px;padding:8px 11px;font-size:13px;font-weight:700}.look-tabs button[aria-selected=true]{color:#823e32;background:#f4dbce;border-color:#d8ada0}.look-panels{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:4px 18px 16px}.look-panels [hidden]{display:none}.look-panels fieldset{border:0;padding:0;margin:0;min-width:0}.look-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.look-option{position:relative;min-height:50px;display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 5px;border:1px solid var(--line);border-radius:13px;background:#fffaf2;font-size:13px;text-align:center;font-weight:650;cursor:pointer;touch-action:manipulation}.look-option input{appearance:none;-webkit-appearance:none;position:absolute;inset:0;width:100%;height:100%;margin:0;border-radius:13px;cursor:pointer}.look-option input:checked{background:#b84f4310;box-shadow:inset 0 0 0 2px var(--red)}.look-option input:focus-visible{outline:3px solid #9d6148;outline-offset:2px}.look-option span{pointer-events:none}.look-option:has(input:checked){color:#813a30}.skin-options{grid-template-columns:repeat(2,minmax(0,1fr))}.skin-chip{width:24px;height:24px;border-radius:50%;border:1px solid #624a3c55}.beard-toggle{display:flex;align-items:center;gap:10px;min-height:50px;margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:13px;background:#fffaf2;font-size:14px;cursor:pointer}.beard-toggle input{width:20px;height:20px;accent-color:var(--red)}
+.wardrobe-actions{flex:none;display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:8px;padding:12px 18px max(14px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#f8f3e9}.wardrobe-actions button{border:1px solid var(--line);border-bottom-width:3px;border-radius:13px;background:#fffaf2;min-height:46px;font-size:13px;font-weight:700;padding:9px 4px}.wardrobe-actions .done{background:var(--red);border-color:#9e4037;color:#fff8ee}.drawer-shade{position:fixed;inset:0;background:#35271988;z-index:99}.drawer-shade[hidden]{display:none}.dialog-fallback{z-index:100}
+@media(max-height:700px){.wardrobe-head{padding-top:12px}.wardrobe-head h2{font-size:20px}.look-preview{margin-top:5px;margin-bottom:8px}.look-preview canvas{height:140px}.look-tabs button{padding:6px 9px}.look-options{gap:7px}.look-option{min-height:46px;padding:8px 4px}.wardrobe-actions{padding-top:9px}.look-caption strong{font-size:15px}}
+@media(max-width:350px){.look-tabs{gap:0;padding-inline:12px}.look-tabs button{padding-inline:9px}.look-caption strong{font-size:14px}.look-preview{margin-inline:12px;padding-inline:8px;gap:6px}.look-preview canvas{width:44%}.look-panels{padding-inline:12px}.look-option{font-size:12px}.wardrobe-actions{padding-inline:12px}}
+@media(max-height:520px) and (orientation:landscape){.wardrobe{width:min(100%,760px);height:calc(100svh - 12px);display:none}.wardrobe[open]{display:grid;grid-template-columns:230px 1fr;grid-template-rows:64px 48px 1fr 70px}.wardrobe-head{grid-column:1/3;grid-row:1;padding-top:10px}.wardrobe-head p{display:none}.look-preview{grid-column:1;grid-row:2/5;margin:0 8px 14px 16px;display:block;padding:0;text-align:center}.look-preview canvas{height:150px;width:100%}.look-caption{padding:0 5px}.look-caption small,.look-caption #lookDetails{display:none}.look-caption strong{font-size:12px;margin:0}.look-caption #saveStatus{font-size:10px}.look-tabs{grid-column:2;grid-row:2;padding:0 14px 6px 0;gap:0}.look-tabs button{padding:6px 8px}.look-panels{grid-column:2;grid-row:3;padding:0 14px 10px 0}.look-option{min-height:40px;padding:7px 4px;font-size:12px}.wardrobe-actions{grid-column:2;grid-row:4;padding:8px 14px 12px 0;border:0}.wardrobe-actions button{min-height:44px;font-size:12px}}
+
+</style>
+</head>
+<body>
+<main>
+<header><div><h1>Bye Bye, <span>Red Flag!</span></h1><p class="sub">暴打渣男 · V3 换装测试版</p></div><button id="sound" class="round" aria-label="开启音效" aria-pressed="false" title="开启音效"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9v6h4l5 4V5L7 9zM16 9l5 6m0-6-5 6"/></svg></button></header>
+<div class="stats"><div><small>总击打</small><b id="hits">0</b></div><div class="combo" id="comboWrap"><small>当前连击</small><b id="combo">0×</b></div><div><small>本轮最高连击</small><b id="best">0</b></div></div>
+<div class="stage" id="stage">
+<button id="dress" class="dress-entry" aria-haspopup="dialog" aria-expanded="false" aria-controls="wardrobe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5a3 3 0 0 1 6 0c0 2-3 2-3 4v2L3 17q-2 2 1 2h16q3 0 1-2l-9-6"/></svg>换装</button>
+<canvas id="game" tabindex="0" role="button" aria-label="点击游戏区域任意位置出击，左侧与右侧挥击方向不同；也可按空格或回车"></canvas>
+<div class="bubble" id="bubble" aria-hidden="true">「我最近真的很忙。」</div>
+<div class="stage-note" id="hint">正在启动游戏…</div>
+<div class="boot" id="boot" role="status"><strong>正在启动小游戏…</strong><p>若一直停在这里，当前文件预览可能禁止执行脚本。<br>请将网页网址放进 Safari 或 Chrome 打开。</p><button id="retry" type="button" onclick="location.reload()">重新加载</button></div>
+</div>
+<div class="tools" role="group" aria-label="选择出击道具">
+<button class="tool" data-tool="slap" aria-pressed="true"><svg viewBox="0 0 28 26"><path d="M7 15V7c0-3 4-3 4 0v6-10c0-3 4-3 4 0v10-8c0-3 4-3 4 0v9-5c0-3 4-3 4 0v9c0 5-3 7-8 7H12c-3 0-5-3-8-7-2-3 1-5 3-3z"/></svg>手掌</button>
+<button class="tool" data-tool="glove" aria-pressed="false"><svg viewBox="0 0 28 26"><path d="M7 16V9a7 7 0 0 1 14 0v5q0 4-4 5v4H8v-5L4 14q-2-5 3-4"/></svg>拳套</button>
+<button class="tool" data-tool="pillow" aria-pressed="false"><svg viewBox="0 0 28 26"><path d="M4 5Q14 8 24 5L22 13l2 8Q14 18 4 21l2-8z"/><path d="M9 11q5-2 10 0M9 15q5 2 10 0"/></svg>枕头</button>
+</div>
+<footer class="bottom"><button id="quotes" aria-label="关闭玩偶台词" aria-pressed="true">台词 开</button><span>纯属虚构 · 点击任意位置出击</span><button id="reset">重新开始</button></footer>
+<span class="sr" id="announce" aria-live="polite"></span>
+</main>
+<div id="drawerShade" class="drawer-shade" hidden></div>
+<dialog id="wardrobe" class="wardrobe" aria-labelledby="wardrobeTitle" aria-describedby="wardrobeHelp">
+<header class="wardrobe-head"><div><h2 id="wardrobeTitle">给玩偶换一套</h2><p id="wardrobeHelp">V3 换装 · 都是虚构造型，随你搭配</p></div><button id="wardrobeClose" class="wardrobe-close" aria-label="关闭换装">×</button></header>
+<section class="look-preview" aria-label="当前造型预览"><canvas id="lookPreview" aria-label="换装玩偶预览"></canvas><div class="look-caption"><small>今天这套</small><strong id="lookSummary"></strong><p id="lookDetails"></p><p id="saveStatus" role="status"></p></div></section>
+<div class="look-tabs" id="lookTabs" role="tablist" aria-label="换装分类"></div>
+<div class="look-panels" id="lookPanels"></div>
+<footer class="wardrobe-actions"><button id="randomLook">随机造型</button><button id="defaultLook">恢复默认</button><button id="wardrobeDone" class="done">穿好，继续</button></footer>
+<span class="sr" id="lookMessage" aria-live="polite"></span>
+</dialog>
+<noscript><div class="noscript">此预览禁止 JavaScript，游戏无法启动。请用 Safari 或 Chrome 打开网页网址，并确认已允许 JavaScript。</div></noscript>
+<script>
+/* Wardrobe V3: incremental extension of the immutable stable release (2026-12-06). */
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const cv=$('#game'), stage=$('#stage'), boot=$('#boot'), hint=$('#hint');
+let running=true, ready=false;
+function fail(message){running=false;boot.hidden=false;boot.querySelector('strong').textContent='游戏暂时没能启动';boot.querySelector('p').textContent=message+' 请刷新重试，或在 Safari / Chrome 中打开网页网址。';hint.textContent='游戏尚未就绪';stage.dataset.ready='false'}
+window.addEventListener('error',e=>fail(e.message||'脚本执行失败。'));
+window.addEventListener('unhandledrejection',()=>fail('页面发生意外错误。'));
+try {
+let ctx=cv.getContext('2d');
+if(!ctx)throw new Error('当前浏览器无法创建 Canvas 2D 画布。');
+const bubble=$('#bubble'),hitsEl=$('#hits'),bestEl=$('#best'),comboEl=$('#combo'),soundBtn=$('#sound'),announce=$('#announce');
+let W=0,H=0,scale=1,cx=0,cy=0,nowSec=performance.now()/1000;
+let tool='slap',lastTool='slap',hits=0,best=0,combo=0,lastHit=-1e6,last=performance.now();
+let sound=false,quotes=true,ac=null,master=null,noiseBuffer=null,voices=[],audioFailed=false;
+let particles=[],floating=[],swings=[],flash=0,hitAge=99,face=0,shake=0,stop=0,orbit=0;
+let px=0,py=0,vx=0,vy=0,angle=0,va=0,squash=0,sv=0,headAngle=0,hv=0,hairAngle=0,hairV=0,tieAngle=0,tieV=0;
+let blinkUntil=0,nextBlink=nowSec+2,bubbleUntil=nowSec+2.8,nextQuote=nowSec+4;
+let keyboardSide=1,lastTouch=-1e6;
+const reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const phrases=['「我最近真的很忙。」','「你想太多了。」','「她只是朋友。」','「你以前不是这样的。」','「我们顺其自然吧。」','「你值得更好的。」'];
+const words={slap:['啪！','退回！','啪！'],glove:['砰！','POW!','砰！'],pillow:['噗！','POOF!','软乎乎！']};
+const profiles={
+ slap:{out:.052,back:.145,x:225,y:44,turn:2.6,squeeze:2.5,head:5.8,stop:.012,count:9},
+ glove:{out:.062,back:.165,x:95,y:210,turn:1.65,squeeze:5.3,head:3.8,stop:.023,count:12},
+ pillow:{out:.076,back:.180,x:140,y:64,turn:2.0,squeeze:3.2,head:3.2,stop:0,count:7}
+};
+function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
+function resize(){const r=cv.getBoundingClientRect();W=r.width;H=r.height;if(!W||!H)return;const d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(W*d);cv.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0);scale=Math.min(W/290,H/310);cx=W/2;cy=H*.51}
+if(window.ResizeObserver)new ResizeObserver(resize).observe(stage);
+window.addEventListener('resize',resize);resize();
+function path(fn,fill,stroke,l=2){ctx.beginPath();fn();if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=l;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke()}}
+function ellipse(x,y,rx,ry,fill){path(()=>ctx.ellipse(x,y,Math.max(.01,rx),Math.max(.01,ry),0,0,Math.PI*2),fill)}
+function line(points,color,width=2){path(()=>{ctx.moveTo(...points[0]);for(const p of points.slice(1))ctx.lineTo(...p)},null,color,width)}
+function rr(x,y,w,h,r,fill,stroke){path(()=>{r=Math.min(r,w/2,h/2);ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()},fill,stroke,2)}
+function star(x,y,r,color,rotation=0){ctx.save();ctx.translate(x,y);ctx.rotate(rotation);path(()=>{for(let j=0;j<8;j++){const a=j*Math.PI/4-Math.PI/2,rr=j%2?r*.33:r;if(!j)ctx.moveTo(Math.cos(a)*rr,Math.sin(a)*rr);else ctx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}ctx.closePath()},color);ctx.restore()}
+// Character catalogue is data only. Every layer shares the stable doll's local anchors.
+const LOOKS=Object.freeze({
+ hair:[['slick','大背头'],['fringe','刘海'],['part','中分'],['buzz','寸头'],['curl','卷发'],['short','短发'],['straight','到肩直长发'],['longcurl','到肩卷长发']],
+ clothes:[['suit','西装'],['shirt','衬衫'],['tee','T恤'],['hoodie','卫衣'],['sport','运动装'],['jacket','休闲外套'],['tank','老头背心套装'],['american','美式男孩套装'],['student','学生套装']],
+ face:[['round','圆脸'],['square','方脸'],['long','长脸']],
+ body:[['standard','标准'],['soft','圆润'],['slim','瘦长']],
+ accessory:[['none','无配饰'],['glasses','普通眼镜'],['shades','墨镜'],['cap','帽子']],
+ skin:[['apricot','奶油杏'],['honey','暖蜜棕'],['caramel','焦糖棕'],['cocoa','深可可']]
+});
+const DEFAULT_LOOK=Object.freeze({hair:'short',clothes:'shirt',face:'round',body:'standard',accessory:'none',skin:'apricot',beard:false});
+const SKINS=Object.freeze({apricot:'#f6c9a5',honey:'#dfac83',caramel:'#b77f5f',cocoa:'#80553f'});
+const BODIES=Object.freeze({standard:{w:1,h:1,feedback:1},soft:{w:1.18,h:.95,feedback:.90},slim:{w:.84,h:1.10,feedback:1.06}});
+const FACES=Object.freeze({round:{x:1,y:1,r:37},square:{x:1.02,y:1,r:18},long:{x:.88,y:1.09,r:32}});
+const OUTFITS=Object.freeze({
+ shirt:{top:'#74858a',sleeve:'#74858a',pants:'#504a4b',tie:true},
+ suit:{top:'#525663',sleeve:'#525663',pants:'#454954',tie:true},
+ tee:{top:'#d2a067',sleeve:'#d2a067',pants:'#65584d',short:true},
+ hoodie:{top:'#bc8475',sleeve:'#bc8475',pants:'#5e6266'},
+ sport:{top:'#758f82',sleeve:'#758f82',pants:'#657c75'},
+ jacket:{top:'#b38c66',sleeve:'#b38c66',pants:'#5b5350'},
+ tank:{top:'#f6edd9',sleeve:null,pants:'#9c8468',bare:true},
+ american:{top:'#6b8199',sleeve:'#eee0c5',pants:'#626a80'},
+ student:{top:'#4d607c',sleeve:'#4d607c',pants:'#47536a',tie:true}
+});
+const LOOK_KEY='redflag:look:v3';
+let appearance={...DEFAULT_LOOK},saveAvailable=true,wardrobeOpen=false;
+function validatedLook(value){
+ const next={...DEFAULT_LOOK};if(!value||typeof value!=='object'||Array.isArray(value))return next;
+ for(const key of Object.keys(LOOKS))if(LOOKS[key].some(([id])=>id===value[key]))next[key]=value[key];
+ if(typeof value.beard==='boolean')next.beard=value.beard;
+ return next;
+}
+try{const saved=localStorage.getItem(LOOK_KEY);if(saved){const parsed=JSON.parse(saved);if(parsed.version===1)appearance=validatedLook(parsed.look)}}catch(e){saveAvailable=false}
+function bodyOrigin(){return cy-(BODIES[appearance.body].h-1)*123*scale}
+function headTransform(look,p,fn){
+ const f=FACES[look.face];ctx.save();ctx.translate(0,-5);ctx.rotate(p.head);ctx.scale((1+p.face*.15)*f.x,(1-p.face*.13)*f.y);fn();ctx.restore();
+}
+function hairTransform(p,fn){ctx.save();ctx.translate(0,-80);ctx.rotate(p.hair);ctx.translate(0,80);fn();ctx.restore()}
+function drawRearHair(look,p){
+ if(look.hair!=='straight'&&look.hair!=='longcurl')return;
+ hairTransform(p,()=>{
+ const curly=look.hair==='longcurl',ink='#3c342e';
+ path(()=>{ctx.moveTo(-49,-84);ctx.quadraticCurveTo(-67,-64,-61,-23);if(curly){ctx.bezierCurveTo(-76,-2,-63,15,-67,28);ctx.quadraticCurveTo(-46,40,-26,25)}else{ctx.lineTo(-61,29);ctx.quadraticCurveTo(-37,35,-24,24)}ctx.lineTo(25,24);if(curly){ctx.quadraticCurveTo(46,42,66,27);ctx.bezierCurveTo(62,10,78,-7,63,-28)}else{ctx.quadraticCurveTo(45,35,61,29);ctx.lineTo(60,-29)}ctx.quadraticCurveTo(64,-83,45,-92);ctx.quadraticCurveTo(1,-114,-49,-84);ctx.closePath()},'#493a34',ink);
+ if(curly){for(const side of [-1,1])for(let i=0;i<4;i++){const yy=-48+i*21;path(()=>{ctx.moveTo(side*56,yy-8);ctx.quadraticCurveTo(side*72,yy,side*55,yy+9)},null,'#6a5144',2)}}else{for(const side of [-1,1])line([[side*52,-45],[side*52,21]],'#705448',1.6)}
+ });
+}
+function drawFrontHair(look,p){
+ const ink='#3c342e',hair='#493a34',shine='#72564a';
+ hairTransform(p,()=>{
+ const style=look.hair;
+ if(style==='short'){
+ path(()=>{ctx.moveTo(-51,-49);ctx.quadraticCurveTo(-67,-93,-27,-101);ctx.quadraticCurveTo(1,-118,43,-94);ctx.quadraticCurveTo(62,-82,51,-46);ctx.lineTo(39,-66);ctx.quadraticCurveTo(12,-61,3,-83);ctx.quadraticCurveTo(-8,-62,-38,-67);ctx.closePath()},hair,ink);
+ }else if(style==='slick'){
+ path(()=>{ctx.moveTo(-51,-49);ctx.quadraticCurveTo(-65,-103,-29,-112);ctx.quadraticCurveTo(14,-131,49,-105);ctx.quadraticCurveTo(61,-86,51,-47);ctx.lineTo(42,-70);ctx.quadraticCurveTo(3,-82,-38,-73);ctx.closePath()},hair,ink);
+ for(let i=0;i<3;i++)path(()=>{ctx.moveTo(-36+i*19,-84);ctx.quadraticCurveTo(-33+i*17,-102,-15+i*18,-109)},null,shine,1.8);
+ }else if(style==='fringe'){
+ path(()=>{ctx.moveTo(-51,-48);ctx.quadraticCurveTo(-61,-97,-30,-104);ctx.quadraticCurveTo(15,-116,47,-92);ctx.quadraticCurveTo(59,-72,50,-47);ctx.lineTo(39,-61);ctx.lineTo(26,-53);ctx.lineTo(15,-69);ctx.lineTo(3,-54);ctx.lineTo(-10,-65);ctx.lineTo(-25,-53);ctx.lineTo(-38,-65);ctx.closePath()},hair,ink);
+ }else if(style==='part'){
+ path(()=>{ctx.moveTo(-51,-46);ctx.quadraticCurveTo(-64,-94,-30,-106);ctx.quadraticCurveTo(-8,-113,0,-99);ctx.quadraticCurveTo(18,-116,43,-98);ctx.quadraticCurveTo(61,-86,51,-47);ctx.lineTo(41,-66);ctx.quadraticCurveTo(14,-68,0,-89);ctx.quadraticCurveTo(-12,-68,-40,-65);ctx.closePath()},hair,ink);
+ path(()=>{ctx.moveTo(0,-99);ctx.lineTo(0,-88)},null,shine,2);
+ }else if(style==='buzz'){
+ path(()=>{ctx.moveTo(-50,-57);ctx.quadraticCurveTo(-58,-92,-30,-99);ctx.quadraticCurveTo(0,-111,34,-96);ctx.quadraticCurveTo(56,-86,50,-57);ctx.lineTo(40,-78);ctx.quadraticCurveTo(0,-87,-40,-78);ctx.closePath()},'#665044',ink);
+ for(let i=-30;i<=30;i+=12)line([[i,-91],[i+2,-87]],'#3c342e',1.5);
+ }else if(style==='curl'){
+ path(()=>{ctx.moveTo(-51,-49);ctx.quadraticCurveTo(-65,-64,-55,-76);ctx.quadraticCurveTo(-68,-95,-46,-97);ctx.quadraticCurveTo(-42,-119,-23,-108);ctx.quadraticCurveTo(-7,-130,9,-110);ctx.quadraticCurveTo(29,-123,38,-103);ctx.quadraticCurveTo(64,-106,56,-83);ctx.quadraticCurveTo(69,-68,51,-47);ctx.lineTo(40,-65);ctx.quadraticCurveTo(28,-57,17,-70);ctx.quadraticCurveTo(0,-58,-13,-72);ctx.quadraticCurveTo(-28,-60,-39,-68);ctx.closePath()},hair,ink);
+ for(const [x,y] of [[-32,-90],[-5,-99],[25,-87]])path(()=>{ctx.arc(x,y,7,0,Math.PI*1.6)},null,shine,2);
+ }else{
+ path(()=>{ctx.moveTo(-52,-44);ctx.lineTo(-54,-76);ctx.quadraticCurveTo(-53,-104,-18,-107);ctx.quadraticCurveTo(17,-115,47,-93);ctx.quadraticCurveTo(59,-72,51,-43);ctx.lineTo(41,-68);ctx.quadraticCurveTo(13,-67,0,-88);ctx.quadraticCurveTo(-17,-68,-41,-67);ctx.closePath()},hair,ink);
+ if(style==='longcurl')for(const side of [-1,1])path(()=>{ctx.moveTo(side*45,-64);ctx.quadraticCurveTo(side*59,-45,side*45,-32)},null,shine,2);
+ }
+ });
+}
+function drawBody(look,p){
+ const ink='#3c342e',skin=SKINS[look.skin],o=OUTFITS[look.clothes],b=BODIES[look.body];ctx.save();ctx.scale(b.w,b.h);
+ // Legs, feet and sleeves keep the original attachment points.
+ for(const side of [-1,1]){
+ const leg=[[side*18,64],[side*22,92],[side*27,112]];line(leg,o.pants,17);
+ if(o.bare){line([[side*22,89],[side*27,110]],skin,14);line([[side*18,64],[side*22,85]],o.pants,21)}
+ }
+ rr(-45,104,35,16,8,o.bare?'#b99970':'#fdf5e8',ink);rr(10,104,35,16,8,o.bare?'#b99970':'#fdf5e8',ink);
+ line([[-44,114],[-12,114]],look.clothes==='american'?'#b75446':'#b3a28f',2);line([[12,114],[44,114]],look.clothes==='american'?'#b75446':'#b3a28f',2);
+ for(const side of [-1,1]){
+ const arm=[[side*34,20],[side*54,37],[side*62,57]];line(arm,ink,16);line(arm,o.bare||o.short?skin:o.sleeve,12);
+ if(o.short){line([[side*34,20],[side*47,30]],ink,20);line([[side*34,20],[side*47,30]],o.sleeve,16)}
+ if(look.clothes==='sport')line([[side*39,23],[side*53,37],[side*58,49]],'#f9f0df',2);
+ ellipse(side*62,60,8,9,skin);
+ }
+ rr(-39,1,78,79,20,o.top,ink);
+ if(o.tie){
+ path(()=>{ctx.moveTo(-15,4);ctx.lineTo(0,24);ctx.lineTo(15,4);ctx.closePath()},'#fff4df',ink);
+ ctx.save();ctx.translate(0,23);ctx.rotate(p.tie);ctx.translate(0,-23);path(()=>{ctx.moveTo(0,23);ctx.lineTo(-8,53);ctx.lineTo(0,63);ctx.lineTo(8,53);ctx.closePath()},look.clothes==='student'?'#9e5148':'#b75446');ctx.restore();
+ if(look.clothes==='suit'){
+ path(()=>{ctx.moveTo(-24,4);ctx.lineTo(-13,30);ctx.lineTo(-21,29);ctx.lineTo(-8,69);ctx.lineTo(-32,15);ctx.closePath()},'#6b6d76',ink,1.4);
+ path(()=>{ctx.moveTo(24,4);ctx.lineTo(13,30);ctx.lineTo(21,29);ctx.lineTo(8,69);ctx.lineTo(32,15);ctx.closePath()},'#6b6d76',ink,1.4);
+ }else if(look.clothes==='student'){line([[-30,45],[-16,45],[-16,55],[-30,55],[-30,45]],'#c6cfda',1.4)}
+ line([[0,65],[0,77]],ink,1.6);
+ }else if(look.clothes==='tee'){
+ path(()=>{ctx.moveTo(-15,4);ctx.quadraticCurveTo(-12,23,0,23);ctx.quadraticCurveTo(12,23,15,4)},null,ink,2);line([[-29,69],[29,69]],'#a87c4e',1.5);
+ }else if(look.clothes==='hoodie'){
+ path(()=>{ctx.moveTo(-26,9);ctx.quadraticCurveTo(-24,-8,0,2);ctx.quadraticCurveTo(24,-8,26,9);ctx.lineTo(14,22);ctx.lineTo(-14,22);ctx.closePath()},'#dfb09e',ink);
+ rr(-25,49,50,19,8,'#ad7568',ink);ctx.save();ctx.translate(0,18);ctx.rotate(p.tie*.24);line([[-10,1],[-12,22]],'#fff1dc',2);line([[10,1],[12,22]],'#fff1dc',2);ctx.restore();
+ }else if(look.clothes==='sport'){
+ line([[0,9],[0,75]],'#f8efdd',2);line([[-29,20],[-29,64]],'#e7dfca',3);line([[29,20],[29,64]],'#e7dfca',3);path(()=>{ctx.moveTo(-13,4);ctx.lineTo(0,17);ctx.lineTo(13,4)},null,ink,2);
+ }else if(look.clothes==='jacket'){
+ path(()=>{ctx.moveTo(-13,3);ctx.lineTo(13,3);ctx.lineTo(17,75);ctx.lineTo(-17,75);ctx.closePath()},'#f4e9d4',ink,1.5);line([[-17,5],[-25,21],[-15,25],[-21,74]],'#765b43',2);line([[17,5],[25,21],[15,25],[21,74]],'#765b43',2);line([[-31,46],[-22,46]],ink,1.5);line([[22,46],[31,46]],ink,1.5);
+ }else if(look.clothes==='tank'){
+ // Narrow shoulder straps reveal skin without changing the torso/neck anchor.
+ path(()=>{ctx.moveTo(-36,3);ctx.lineTo(-22,3);ctx.quadraticCurveTo(-27,29,-36,30);ctx.closePath()},skin);path(()=>{ctx.moveTo(36,3);ctx.lineTo(22,3);ctx.quadraticCurveTo(27,29,36,30);ctx.closePath()},skin);
+ path(()=>{ctx.moveTo(-15,4);ctx.quadraticCurveTo(-14,27,0,27);ctx.quadraticCurveTo(14,27,15,4)},null,ink,2);
+ for(const x of [-20,-10,0,10,20])line([[x,37],[x,71]],'#dbcfb8',1);line([[-26,72],[26,72]],'#c1af91',1.5);
+ }else if(look.clothes==='american'){
+ path(()=>{ctx.moveTo(-17,4);ctx.lineTo(0,20);ctx.lineTo(17,4)},null,'#ecdec1',5);line([[0,22],[0,76]],'#eee0c5',2);line([[-29,71],[29,71]],'#b75446',3);ctx.fillStyle='#f7edd7';ctx.font='bold 16px -apple-system,sans-serif';ctx.textAlign='center';ctx.fillText('B',-19,46);for(const y of [32,48,62])ellipse(7,y,1.5,1.5,'#f4ead5');
+ }
+ ctx.restore();
+}
+function drawBeard(){
+ path(()=>{ctx.moveTo(-40,-20);ctx.lineTo(-34,-8);ctx.quadraticCurveTo(-23,7,0,8);ctx.quadraticCurveTo(23,7,34,-8);ctx.lineTo(40,-20);ctx.lineTo(38,1);ctx.quadraticCurveTo(0,25,-38,1);ctx.closePath()},'#5a4438');
+ path(()=>{ctx.moveTo(-17,-17);ctx.quadraticCurveTo(-6,-24,0,-18);ctx.quadraticCurveTo(6,-24,17,-17);ctx.quadraticCurveTo(7,-13,0,-15);ctx.quadraticCurveTo(-7,-13,-17,-17);ctx.closePath()},'#5a4438');
+}
+function drawFeatures(p){
+ const ink='#3c342e';
+ if(p.hurt){if(p.tool==='glove'){for(const x of [-24,24]){line([[x-6,-45],[x+6,-33]],ink,3);line([[x+6,-45],[x-6,-33]],ink,3)}}else if(p.tool==='pillow'){line([[-32,-38],[-17,-36]],ink,3);line([[17,-36],[32,-38]],ink,3)}else{line([[-33,-45],[-21,-38],[-33,-31]],ink,3);line([[33,-45],[21,-38],[33,-31]],ink,3)}ellipse(0,-9,p.tool==='pillow'?6:12,9,'#633d35')}
+ else if(p.blink){line([[-31,-39],[-17,-39]],ink,3);line([[17,-39],[31,-39]],ink,3);line([[-9,-11],[1,-8],[10,-12]],ink,2.5)}
+ else{ellipse(-24,-39,4.5,6,ink);ellipse(24,-39,4.5,6,ink);line([[-34,-52],[-17,-55]],ink,3);line([[15,-55+Math.sin(p.t*1.1)*2],[32,-49]],ink,3);path(()=>{ctx.moveTo(-10,-10);ctx.quadraticCurveTo(0,-4,11,-14)},null,ink,2.8)}
+ ctx.save();ctx.globalAlpha=.7;ellipse(-38,-22,8,4,'#eda99b');ellipse(38,-22,8,4,'#eda99b');ctx.restore();line([[0,-35],[-4,-24],[3,-23]],'#c58b73',2);
+}
+function drawAccessory(look){
+ const ink='#3c342e';
+ if(look.accessory==='glasses'||look.accessory==='shades'){
+ const shades=look.accessory==='shades',lens=shades?'#4a4140':'rgba(255,250,240,.12)';
+ rr(-44,-51,37,25,8,lens,ink);rr(7,-51,37,25,8,lens,ink);line([[-7,-41],[7,-41]],ink,2.5);line([[-44,-43],[-52,-46]],ink,2);line([[44,-43],[52,-46]],ink,2);
+ if(shades){line([[-35,-44],[-24,-47]],'#c6b4a0',2);line([[16,-44],[27,-47]],'#c6b4a0',2)}
+ }else if(look.accessory==='cap'){
+ path(()=>{ctx.moveTo(-53,-76);ctx.quadraticCurveTo(-57,-125,-5,-127);ctx.quadraticCurveTo(46,-130,54,-78);ctx.closePath()},'#b98b60',ink,2.5);
+ path(()=>{ctx.moveTo(-56,-79);ctx.quadraticCurveTo(4,-88,57,-80);ctx.lineTo(71,-72);ctx.quadraticCurveTo(13,-64,-53,-72);ctx.closePath()},'#d8b48a',ink,2.5);path(()=>{ctx.moveTo(1,-120);ctx.quadraticCurveTo(9,-103,6,-85)},null,'#98704f',1.8);
+ }
+}
+function renderCharacter(x,y,size,p,look){
+ ctx.save();ctx.translate(x,y);ctx.scale(size,size);ctx.rotate(p.angle);ctx.scale((1+p.squash*.30)*(1+Math.sin(p.t*2.4)*.007),1-p.squash*.36);
+ // Rear hair, body, head/skin, face, front hair and accessories share one rig.
+ headTransform(look,p,()=>drawRearHair(look,p));
+ drawBody(look,p);
+ headTransform(look,p,()=>{const f=FACES[look.face],skin=SKINS[look.skin];ellipse(-51,-38,11,15,skin);ellipse(51,-38,11,15,skin);rr(-52,-91,104,105,f.r,skin,'#3c342e');if(look.beard)drawBeard();drawFeatures(p);drawFrontHair(look,p);drawAccessory(look)});
+ ctx.restore();
+}
+function doll(){renderCharacter(cx+px,bodyOrigin()+py,scale,{t:nowSec,blink:nowSec<blinkUntil,hurt:hitAge<.24,tool:lastTool,angle,squash,head:headAngle,hair:hairAngle,tie:tieAngle,face},appearance)}
+
+// The drawer adds no extra animation loop. Its preview redraws only after a change/resize.
+const wardrobe=$('#wardrobe'),dressBtn=$('#dress'),preview=$('#lookPreview'),previewCtx=preview.getContext('2d');
+const tabNames={hair:'发型',clothes:'服装',face:'脸型',body:'体型',accessory:'配饰',skin:'肤色'};
+let activeCategory='hair',previousFocus=null,previousOverflow='',previewDraws=0;
+function saveLook(){try{localStorage.setItem(LOOK_KEY,JSON.stringify({version:1,look:appearance}));saveAvailable=true}catch(e){saveAvailable=false}}
+function previewLook(){
+ if(!wardrobeOpen||!previewCtx)return;
+ const r=preview.getBoundingClientRect();if(!r.width||!r.height)return;
+ const d=Math.min(devicePixelRatio||1,2);preview.width=Math.round(r.width*d);preview.height=Math.round(r.height*d);previewCtx.setTransform(d,0,0,d,0,0);
+ const mainCtx=ctx;ctx=previewCtx;
+ try{ctx.clearRect(0,0,r.width,r.height);const s=Math.min((r.width-12)/170,(r.height-14)/280),floor=r.height-10;
+ ellipse(r.width/2,floor,58*s*BODIES[appearance.body].w,5*s,'#d9cbb8');
+ renderCharacter(r.width/2,floor-123*BODIES[appearance.body].h*s,s,{t:0,blink:false,hurt:false,tool:'slap',angle:0,squash:0,head:0,hair:0,tie:0,face:0},appearance);previewDraws++;
+ }finally{ctx=mainCtx}
+}
+function syncLookUI(){
+ for(const input of wardrobe.querySelectorAll('input[type=radio]'))input.checked=appearance[input.name]===input.value;
+ $('#beard').checked=appearance.beard;
+ const label=key=>LOOKS[key].find(([id])=>id===appearance[key])[1];
+ $('#lookSummary').textContent=label('hair')+' · '+label('clothes');
+ $('#lookDetails').textContent=label('face')+' / '+label('body')+(appearance.beard?' / 有胡子':'');
+ $('#saveStatus').textContent=saveAvailable?'搭配已自动保存在此浏览器':'暂时无法保存，当前造型仍可玩';
+ dressBtn.setAttribute('aria-label','换装，当前'+label('hair')+'、'+label('clothes'));
+ previewLook();
+}
+function chooseCategory(key,focus=false){
+ activeCategory=key;
+ for(const tab of wardrobe.querySelectorAll('[role=tab]')){const selected=tab.dataset.category===key;tab.setAttribute('aria-selected',String(selected));tab.tabIndex=selected?0:-1;if(selected&&focus){tab.focus();tab.scrollIntoView({block:'nearest',inline:'nearest'})}}
+ for(const panel of wardrobe.querySelectorAll('[role=tabpanel]'))panel.hidden=panel.dataset.category!==key;
+}
+for(const key of Object.keys(LOOKS)){
+ const tab=document.createElement('button');tab.type='button';tab.id='tab-'+key;tab.role='tab';tab.dataset.category=key;tab.textContent=tabNames[key];tab.setAttribute('aria-controls','panel-'+key);tab.addEventListener('click',()=>chooseCategory(key));
+ tab.addEventListener('keydown',e=>{const keys=Object.keys(LOOKS),i=keys.indexOf(key);let next;if(e.key==='ArrowRight')next=(i+1)%keys.length;else if(e.key==='ArrowLeft')next=(i+keys.length-1)%keys.length;else if(e.key==='Home')next=0;else if(e.key==='End')next=keys.length-1;else return;e.preventDefault();chooseCategory(keys[next],true)});
+ $('#lookTabs').append(tab);
+ const panel=document.createElement('section');panel.id='panel-'+key;panel.role='tabpanel';panel.dataset.category=key;panel.setAttribute('aria-labelledby',tab.id);
+ const fieldset=document.createElement('fieldset'),legend=document.createElement('legend');legend.className='sr';legend.textContent=tabNames[key];fieldset.append(legend);
+ const grid=document.createElement('div');grid.className='look-options'+(key==='skin'?' skin-options':'');
+ for(const [id,label] of LOOKS[key]){
+ const item=document.createElement('label');item.className='look-option';
+ const radio=document.createElement('input');radio.type='radio';radio.name=key;radio.value=id;radio.addEventListener('change',()=>{appearance={...appearance,[key]:id};saveLook();syncLookUI()});item.append(radio);
+ if(key==='skin'){const chip=document.createElement('span');chip.className='skin-chip';chip.style.backgroundColor=SKINS[id];chip.setAttribute('aria-hidden','true');item.append(chip)}
+ const text=document.createElement('span');text.textContent=label;item.append(text);grid.append(item);
+ }
+ fieldset.append(grid);panel.append(fieldset);
+ if(key==='face'){
+ const label=document.createElement('label');label.className='beard-toggle';const checkbox=document.createElement('input');checkbox.type='checkbox';checkbox.id='beard';checkbox.addEventListener('change',()=>{appearance={...appearance,beard:checkbox.checked};saveLook();syncLookUI()});label.append(checkbox,document.createTextNode('加一点胡子'));panel.append(label);
+ }
+ $('#lookPanels').append(panel);
+}
+function openWardrobe(){
+ if(wardrobeOpen||!ready)return;
+ // Restore the explicit opener, including browsers where touch does not focus a button.
+ previousFocus=dressBtn;previousOverflow=document.body.style.overflow;wardrobeOpen=true;document.body.style.overflow='hidden';document.body.classList.add('wardrobe-open');
+ if(typeof wardrobe.showModal==='function')wardrobe.showModal();else{wardrobe.setAttribute('open','');wardrobe.classList.add('dialog-fallback');$('main').setAttribute('inert','');$('#drawerShade').hidden=false}
+ dressBtn.setAttribute('aria-expanded','true');syncLookUI();$('#wardrobeClose').focus();
+}
+function closeWardrobe(){
+ if(!wardrobeOpen)return;wardrobeOpen=false;
+ if(typeof wardrobe.close==='function')wardrobe.close();else wardrobe.removeAttribute('open');
+ document.body.style.overflow=previousOverflow;document.body.classList.remove('wardrobe-open');$('main').removeAttribute('inert');$('#drawerShade').hidden=true;dressBtn.setAttribute('aria-expanded','false');last=performance.now();
+ if(previousFocus&&typeof previousFocus.focus==='function')previousFocus.focus();else dressBtn.focus();
+}
+for(const event of ['pointerdown','mousedown','touchstart'])dressBtn.addEventListener(event,e=>e.stopPropagation());
+dressBtn.addEventListener('click',openWardrobe);$('#wardrobeClose').addEventListener('click',closeWardrobe);$('#wardrobeDone').addEventListener('click',closeWardrobe);$('#drawerShade').addEventListener('click',closeWardrobe);
+wardrobe.addEventListener('cancel',e=>{e.preventDefault();closeWardrobe()});
+wardrobe.addEventListener('click',e=>{if(e.target!==wardrobe)return;const r=wardrobe.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeWardrobe()});
+wardrobe.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){e.preventDefault();closeWardrobe();return}
+ if(e.key!=='Tab')return;
+ const available=[...wardrobe.querySelectorAll('button,input')].filter(el=>!el.disabled&&el.tabIndex>=0&&el.getClientRects().length);
+ const first=available[0],end=available[available.length-1];
+ if(e.shiftKey&&document.activeElement===first){e.preventDefault();end.focus()}else if(!e.shiftKey&&document.activeElement===end){e.preventDefault();first.focus()}
+});
+$('#randomLook').addEventListener('click',()=>{
+ const previous=JSON.stringify(appearance),next={};for(const key of Object.keys(LOOKS)){const options=LOOKS[key];next[key]=options[Math.floor(Math.random()*options.length)][0]}next.beard=Math.random()<.5;
+ // A random press always yields a visible change, even in the improbable repeat case.
+ if(JSON.stringify(next)===previous){const options=LOOKS.hair,i=options.findIndex(([id])=>id===next.hair);next.hair=options[(i+1)%options.length][0]}
+ appearance=next;saveLook();syncLookUI();$('#lookMessage').textContent='已换一套随机造型';
+});
+$('#defaultLook').addEventListener('click',()=>{appearance={...DEFAULT_LOOK};saveLook();syncLookUI();$('#lookMessage').textContent='已恢复默认造型'});
+if(window.ResizeObserver)new ResizeObserver(()=>previewLook()).observe(preview);else window.addEventListener('resize',previewLook);
+chooseCategory(activeCategory);syncLookUI();
+
+// Every accepted input gets its own short swing. Animation never gates input.
+function foreground(a){
+ const p=profiles[a.kind],t=a.age,total=p.out+p.back;if(t>=total)return;
+ const returning=t>=p.out;
+ const z=returning?Math.pow(Math.max(0,1-(t-p.out)/p.back),2):1-Math.pow(1-t/p.out,3);
+ const side=a.side,u=clamp(t/p.out,0,1);
+ const tx=a.x,ty=a.y;
+ let x,y,rot,size;
+ if(a.kind==='slap'){
+   x=tx+side*(W*.55+45)*(1-z);y=ty+(H-ty+80)*(1-z)-Math.sin(u*Math.PI)*24;
+   rot=side*(1.0-1.35*z);size=.85+.20*z;
+ }else if(a.kind==='glove'){
+   x=tx+side*W*.18*(1-z);y=ty+(H-ty+90)*(1-z);
+   rot=side*(.20-.24*z);size=.68+.53*z;
+ }else{
+   x=tx+side*(W*.48+20)*(1-z);y=ty+(H-ty+60)*(1-z)-Math.sin(u*Math.PI)*45;
+   rot=side*(.90-1.10*z);size=.82+.30*z;
+ }
+ ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.scale(-side*size*scale,size*scale);
+ ctx.globalAlpha=Math.min(1,(total-t)/.04);
+ // Pillow compresses across the contact, then recovers as it leaves.
+ if(a.kind==='pillow'){const press=Math.exp(-Math.pow((t-p.out)/.038,2));ctx.scale(1+press*.24,1-press*.28)}
+ const ink='#493932',skin='#f6c9a5';if(a.kind==='pillow'){rr(-25,15,50,H/scale+180,17,skin,ink);path(()=>{ctx.moveTo(-53,-43);ctx.quadraticCurveTo(0,-28,53,-43);ctx.quadraticCurveTo(40,0,52,40);ctx.quadraticCurveTo(0,27,-52,40);ctx.quadraticCurveTo(-40,0,-53,-43);ctx.closePath()},'#fff8e9',ink,3);line([[-35,-22],[-22,-15],[-16,-7]],'#d1bfb0',2);line([[33,20],[25,12]],'#d1bfb0',2)}else if(a.kind==='glove'){rr(-23,14,46,H/scale+180,15,skin,ink);rr(-33,12,66,35,10,'#b84d43',ink);rr(-42,-48,80,72,29,'#df6655',ink);rr(-48,-13,25,37,12,'#cf5749',ink);line([[-20,-34],[4,-37],[19,-31]],'#f69d89',4);line([[-25,30],[25,30]],'#f6e8da',3)}else{rr(-18,15,36,H/scale+180,14,skin,ink);rr(-29,-17,58,55,22,skin,ink);for(let i=0;i<4;i++){let xx=-28+i*14,hh=[34,43,45,35][i];rr(xx,-9-hh,13,hh+19,7,skin,ink)}ctx.save();ctx.rotate(-.55);rr(-43,-8,17,40,8,skin,ink);ctx.restore();line([[-15,3],[-4,9],[8,7]],'#d49a7a',2)}
+ ctx.restore();
+ if(t<p.out+.035&&!reduced){const opacity=(1-z)*.7+.15;ctx.save();ctx.globalAlpha=opacity;for(let j=0;j<3;j++){const xx=x+side*(30+j*12)*scale,yy=y+(j-1)*15*scale;line([[xx,yy],[xx+side*40*scale,yy+22*scale]],a.kind==='pillow'?'#c2ac96':'#bd795e',2)}ctx.restore()}
+}
+
+// Synthesized comic Foley: a dry high-frequency slap, a low glove thump,
+// and a longer, filtered pillow puff. One context, bounded short voices.
+function unlockAudio(){
+ if(!sound)return false;
+ try{
+  if(!ac){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw new Error('Web Audio unavailable');ac=new AC();master=ac.createGain();master.gain.value=.65;master.connect(ac.destination);noiseBuffer=ac.createBuffer(1,Math.ceil(ac.sampleRate*.3),ac.sampleRate);const data=noiseBuffer.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1}
+  if(ac.state==='suspended')ac.resume().catch(()=>{audioFailed=true;soundBtn.title='音效暂不可用，点按重试'});
+  audioFailed=false;return true;
+ }catch(e){audioFailed=true;sound=false;soundIcon();hint.textContent='浏览器暂不支持音效 · 仍可继续出击';return false}
+}
+function audio(kind){
+ if(!unlockAudio())return;
+ const t=ac.currentTime,pillow=kind==='pillow',glove=kind==='glove';
+ const duration=pillow?.19:glove?.16:.095;
+ const gain=ac.createGain(),filter=ac.createBiquadFilter(),noise=ac.createBufferSource();
+ gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(pillow?.24:glove?.48:.38,t+.003);gain.gain.exponentialRampToValueAtTime(.0001,t+duration);
+ filter.type=pillow?'lowpass':glove?'lowpass':'highpass';filter.frequency.value=pillow?650:glove?1700:2300;filter.Q.value=.65;
+ noise.buffer=noiseBuffer;noise.connect(filter);filter.connect(gain);gain.connect(master);noise.start(t);noise.stop(t+duration);
+ const voice={gain,noise,osc:null,end:t+duration};
+ if(glove||pillow){const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(glove?155:125,t);o.frequency.exponentialRampToValueAtTime(glove?43:72,t+duration);g.gain.setValueAtTime(glove?.4:.09,t);g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(g);g.connect(gain);o.start(t);o.stop(t+duration);voice.osc=o}
+ noise.onended=()=>{noise.disconnect();filter.disconnect();gain.disconnect();if(voice.osc)voice.osc.disconnect();voices=voices.filter(v=>v!==voice)};
+ voices.push(voice);if(voices.length>20){const v=voices.shift();v.gain.gain.setTargetAtTime(.0001,t,.003);try{v.noise.stop(t+.012);if(v.osc)v.osc.stop(t+.012)}catch(e){}}
+}
+function soundIcon(){soundBtn.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6h4l5 4V5L7 9z"/>${sound?'<path d="M15 9q4 3 0 6M18 6q7 6 0 12"/>':'<path d="m16 9 5 6m0-6-5 6"/>'}</svg>`;soundBtn.setAttribute('aria-pressed',String(sound));soundBtn.setAttribute('aria-label',sound?'关闭音效':'开启音效');soundBtn.title=sound?'关闭音效':'开启音效'}
+soundIcon();soundBtn.addEventListener('click',()=>{sound=!sound;if(sound){if(unlockAudio()){master.gain.setValueAtTime(.65,ac.currentTime);audio(tool)}}else if(master)master.gain.setValueAtTime(0,ac.currentTime);soundIcon()});
+function quote(){if(!quotes||nowSec<nextQuote)return;bubble.textContent=phrases[Math.floor(Math.random()*phrases.length)];bubbleUntil=nowSec+1.8;nextQuote=nowSec+4.5}
+$('#quotes').addEventListener('click',()=>{quotes=!quotes;$('#quotes').setAttribute('aria-pressed',String(quotes));$('#quotes').setAttribute('aria-label',quotes?'关闭玩偶台词':'开启玩偶台词');$('#quotes').textContent='台词 '+(quotes?'开':'关');bubble.classList.toggle('show',quotes&&nowSec<bubbleUntil);if(quotes){nextQuote=0;quote()}});
+function hit(rawX,rawY){
+ const now=performance.now(),p=profiles[tool],side=rawX<W/2?-1:1;
+ combo=now-lastHit<900?combo+1:1;lastHit=now;hits++;best=Math.max(best,combo);lastTool=tool;
+ hitsEl.textContent=hits;bestEl.textContent=best;comboEl.textContent=combo+'×';$('#comboWrap').classList.toggle('hot',combo>=3);
+ // Direction comes from the actual input, never from a clamped/animated doll.
+ const response=(reduced?.5:1)*BODIES[appearance.body].feedback;
+ vx=clamp(vx-side*p.x*response,-450,450);vy=clamp(vy-p.y*(1.10-rawY/H*.4)*response,-330,230);
+ va=clamp(va-side*p.turn*response,-6,6);sv=p.squeeze*response;
+ hv=clamp(hv-side*p.head*response,-10,10);hairV+=side*2.2*response;tieV-=side*4*response;
+ // A little instantaneous displacement gives feedback even during hit stop.
+ px=clamp(px-side*2.5*response,-W*.14,W*.14);headAngle=clamp(headAngle-side*.045*response,-.28,.28);
+ hitAge=0;face=tool==='pillow'?-.85:1;flash=tool==='glove'?.085:.04;shake=tool==='glove'&&!reduced?.095:0;stop=reduced?0:p.stop;
+ if(combo>=10&&combo%10===0)orbit=.9;
+ const f=FACES[appearance.face],x=cx+px+side*25*f.x*scale,y=bodyOrigin()+py+(clamp((rawY/H-.5)*70,-40,30)-25)*f.y*scale;
+ swings.push({x,y,kind:tool,side,age:0});if(swings.length>8)swings.shift();
+ const count=reduced?3:p.count;
+ for(let i=0;i<count;i++){const a=Math.random()*Math.PI*2,speed=tool==='pillow'?40+Math.random()*85:80+Math.random()*155;
+ particles.push({x,y,vx:Math.cos(a)*speed-side*30,vy:Math.sin(a)*speed-30,life:tool==='pillow'?.65:.32+Math.random()*.2,max:tool==='pillow'?.65:.52,r:2+Math.random()*4,kind:tool,spin:Math.random()*6,star:i%3===0})}
+ if(particles.length>96)particles.splice(0,particles.length-96);
+ floating.push({x:clamp(x,65,W-65),y:clamp(y-34,90,H-70),life:.48,text:combo>=3?combo+'×':words[tool][hits%3],tool});if(floating.length>4)floating.shift();
+ quote();audio(tool);
+ if(hits%10===0)announce.textContent=`已击打 ${hits} 次，最高连击 ${best}`;
+}
+function strike(e){
+ if(!ready||!running||wardrobeOpen)return;
+ if(e.target&&e.target.closest&&e.target.closest('#dress'))return;
+ if(e.button!==undefined&&e.button!==0)return;
+ if(e.cancelable)e.preventDefault();
+ const r=cv.getBoundingClientRect();hit(clamp(e.clientX-r.left,0,W),clamp(e.clientY-r.top,0,H));
+}
+if(window.PointerEvent){stage.addEventListener('pointerdown',strike)}
+else{
+ stage.addEventListener('touchstart',e=>{if(e.cancelable)e.preventDefault();lastTouch=performance.now();for(const p of e.changedTouches)strike({clientX:p.clientX,clientY:p.clientY})},{passive:false});
+ stage.addEventListener('mousedown',e=>{if(performance.now()-lastTouch>800)strike(e)});
+}
+stage.addEventListener('contextmenu',e=>e.preventDefault());
+cv.addEventListener('keydown',e=>{if(e.code==='Space'||e.key==='Enter'){e.preventDefault();if(ready&&!wardrobeOpen&&!e.repeat){keyboardSide*=-1;hit(cx+keyboardSide*W*.2,cy)}}});
+document.querySelectorAll('.tool').forEach(b=>b.addEventListener('click',()=>{tool=b.dataset.tool;document.querySelectorAll('.tool').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}));
+function reset(){
+ hits=best=combo=0;lastHit=-1e6;hitsEl.textContent=bestEl.textContent='0';comboEl.textContent='0×';$('#comboWrap').classList.remove('hot');
+ px=py=vx=vy=angle=va=squash=sv=headAngle=hv=hairAngle=hairV=tieAngle=tieV=0;
+ hitAge=99;face=flash=shake=stop=orbit=0;particles=[];floating=[];swings=[];bubble.textContent=phrases[0];bubbleUntil=nowSec+2.5;nextQuote=nowSec+4;announce.textContent='已重新开始';
+ if(ac)for(const v of voices)v.gain.gain.setTargetAtTime(.0001,ac.currentTime,.005);
+}
+$('#reset').addEventListener('click',reset);
+function physics(dt){
+ // Small integration steps keep the springs stable on slow and high-refresh screens.
+ let remain=dt;while(remain>0){const d=Math.min(remain,1/120);remain-=d;
+ vx+=(-px*112-vx*13)*d;vy+=(-py*112-vy*12)*d;px+=vx*d;py+=vy*d;
+ va+=(-angle*115-va*12)*d;angle+=va*d;
+ sv+=(-squash*210-sv*16)*d;squash=clamp(squash+sv*d,-.23,.28);
+ hv+=(-headAngle*175-hv*14)*d;headAngle=clamp(headAngle+hv*d,-.40,.40);
+ hairV+=(-hairAngle*155-hairV*10-hv*2)*d;hairAngle=clamp(hairAngle+hairV*d,-.16,.16);
+ tieV+=(-tieAngle*72-tieV*7-va*4)*d;tieAngle=clamp(tieAngle+tieV*d,-.55,.55);
+ px=clamp(px,-W*.16,W*.16);py=clamp(py,-H*.10,H*.07);
+ }
+}
+function drawParticles(dt){for(const p of particles){
+ p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=(p.kind==='pillow'?35:210)*dt;p.spin+=dt*3;
+ ctx.globalAlpha=clamp(p.life/.15,0,1);
+ if(p.kind==='pillow'){ctx.save();ctx.translate(p.x+Math.sin(p.spin*2)*5,p.y);ctx.rotate(p.spin);ellipse(0,0,p.r,p.r*2.3,'#fffdf5');line([[0,-p.r*2],[0,p.r*2]],'#c9b8a3',.8);ctx.restore()}
+ else if(p.star)star(p.x,p.y,p.r*2,p.kind==='glove'?'#c95b46':'#d9a044',p.spin);
+ else if(p.kind==='slap')line([[p.x,p.y],[p.x-p.vx*.045,p.y-p.vy*.045]],'#c29062',2);
+ else ellipse(p.x,p.y,p.r,p.r,'#d79857');
+ }particles=particles.filter(p=>p.life>0);ctx.globalAlpha=1}
+const qaMode=new URLSearchParams(location.search).has('qa'),frameTimes=[];
+function frame(now){
+ if(!running)return;
+ const rawDt=(now-last)/1000,dt=clamp(rawDt,0,.05);last=now;nowSec=now/1000;
+ if(qaMode&&rawDt>0&&rawDt<.5){frameTimes.push(rawDt*1000);if(frameTimes.length>5000)frameTimes.shift()}
+ hitAge+=dt;face*=Math.exp(-dt*16);flash=Math.max(0,flash-dt);shake=Math.max(0,shake-dt);orbit=Math.max(0,orbit-dt);
+ const motionDt=Math.max(0,dt-stop);stop=Math.max(0,stop-dt);physics(motionDt);
+ if(combo&&now-lastHit>=900){combo=0;comboEl.textContent='0×';$('#comboWrap').classList.remove('hot')}
+ if(nowSec>nextBlink){blinkUntil=nowSec+.12;nextBlink=nowSec+2.8+Math.random()*2}
+ bubble.classList.toggle('show',quotes&&nowSec<bubbleUntil);
+ ctx.clearRect(0,0,W,H);
+ ellipse(cx+px*.3,cy+123*scale,Math.max(20,65*scale*BODIES[appearance.body].w+py*.3),9*scale,'#d9cbb8');
+ ctx.save();if(shake)ctx.translate(Math.sin(now*1.1)*shake*22,Math.cos(now*.9)*shake*15);
+ if(flash&&!reduced){ctx.fillStyle=`rgba(255,251,232,${flash*2})`;ctx.fillRect(0,0,W,H)}
+ doll();
+ if(orbit&&!reduced){for(let i=0;i<3;i++){const a=nowSec*9+i*Math.PI*2/3;star(cx+px+Math.cos(a)*65*scale,bodyOrigin()+py-102*FACES[appearance.face].y*scale+Math.sin(a)*11*scale,7*scale,'#d8a03c',a)}}
+ drawParticles(dt);ctx.restore();
+ for(const a of swings){a.age+=dt;foreground(a)}swings=swings.filter(a=>a.age<profiles[a.kind].out+profiles[a.kind].back);
+ for(const f of floating){f.life-=dt;f.y-=dt*32;ctx.save();ctx.translate(f.x,f.y);ctx.globalAlpha=clamp(f.life/.13,0,1);ctx.font='900 23px -apple-system, sans-serif';ctx.textAlign='center';ctx.lineWidth=5;ctx.strokeStyle='#fff5e6';ctx.strokeText(f.text,0,0);ctx.fillStyle=f.tool==='pillow'?'#816b56':'#a94438';ctx.fillText(f.text,0,0);ctx.restore()}floating=floating.filter(f=>f.life>0);
+ if(!ready&&W>0&&H>0){ready=true;boot.hidden=true;hint.textContent='点击任意位置 · 左右都试试';stage.dataset.ready='true'}
+ requestAnimationFrame(frame);
+}
+document.addEventListener('visibilitychange',()=>{last=performance.now();stop=0;if(document.hidden&&ac&&ac.state==='running')ac.suspend().catch(()=>{})});
+// Optional read-only diagnostics for reproducible browser acceptance, absent in normal play.
+if(qaMode)Object.defineProperty(window,'redFlagQA',{value:Object.freeze({snapshot:()=>({appearance:{...appearance},wardrobeOpen,saveAvailable,previewDraws,catalogue:LOOKS,bodyMetrics:BODIES[appearance.body],headMetrics:FACES[appearance.face],bodyY:bodyOrigin(),ready,hits,best,combo,tool,lastTool,sound,audioFailed,audioState:ac?ac.state:'uncreated',voices:voices.length,px,py,angle,headAngle,hairAngle,tieAngle,squash,particles:particles.length,swings:swings.length,W,H,scale,reduced,profiles,frameTimes:frameTimes.slice()})})});
+frame(performance.now());
+}catch(e){fail(e.message||'初始化失败。')}
+})();
+</script>
+</body>
+</html>
